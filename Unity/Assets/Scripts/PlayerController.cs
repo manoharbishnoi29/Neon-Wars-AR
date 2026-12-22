@@ -3,23 +3,26 @@ using UnityEngine;
 [RequireComponent(typeof(CharacterController))]
 public class PlayerController : MonoBehaviour
 {
-    [Header("Movement")]
     public float moveSpeed = 4f;
     public float rotationSpeed = 10f;
+    public MobileJoystick joystick;
 
     private CharacterController controller;
-    private Camera mainCamera;
 
     void Start()
     {
         controller = GetComponent<CharacterController>();
-        mainCamera = Camera.main;
     }
 
     void Update()
     {
-        float horizontal = Input.GetAxis("Horizontal");
-        float vertical = Input.GetAxis("Vertical");
+        float horizontal = joystick != null
+            ? joystick.horizontal
+            : Input.GetAxis("Horizontal");
+
+        float vertical = joystick != null
+            ? joystick.vertical
+            : Input.GetAxis("Vertical");
 
         Vector3 direction = new Vector3(horizontal, 0, vertical);
 
