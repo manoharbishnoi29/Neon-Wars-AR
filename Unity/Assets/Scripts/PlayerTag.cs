@@ -6,9 +6,11 @@ public class PlayerTag : MonoBehaviour
 
     public void ReceiveTag()
     {
-        Debug.Log("Player Tagged!");
+        if (MatchManager.Instance != null)
+        {
+            MatchManager.Instance.AddPlayerScore(scoreValue);
+        }
 
-        // Virtual tag event
-        // Multiplayer score system will connect here.
+        Debug.Log("Virtual Tag Registered!");
     }
 }
